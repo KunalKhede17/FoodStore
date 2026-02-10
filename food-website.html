@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodHub - 3D Animated Food Ordering</title>
+    <link rel="stylesheet" href="food-website.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>FoodHub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="javascript:void(0)" class="nav-link" onclick="openPaymentHistory()">Orders</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Delicious Food Delivered to Your Door</h1>
+            <p class="hero-subtitle">Experience the finest cuisine with our premium selection</p>
+            <button class="cta-btn" onclick="scrollToMenu()">
+                <span>Order Now</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="hero-animation">
+            <div class="floating-food food-1">🍕</div>
+            <div class="floating-food food-2">🍔</div>
+            <div class="floating-food food-3">🍜</div>
+            <div class="floating-food food-4">🍰</div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Our Menu</h2>
+        <div class="menu-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pizza">Pizza</button>
+            <button class="filter-btn" data-filter="burger">Burgers</button>
+            <button class="filter-btn" data-filter="asian">Asian</button>
+            <button class="filter-btn" data-filter="dessert">Desserts</button>
+            <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be dynamically loaded -->
+        </div>
+    </section>
+
+    <!-- 3D Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <h2 class="section-title">Food Gallery</h2>
+        <div class="gallery-3d">
+            <div class="gallery-card" style="--i:0">
+                <div class="card-inner">
+                    <div class="wallpaper wall-1"></div>
+                    <h3>Italian Cuisine</h3>
+                </div>
+            </div>
+            <div class="gallery-card" style="--i:1">
+                <div class="card-inner">
+                    <div class="wallpaper wall-2"></div>
+                    <h3>Asian Delights</h3>
+                </div>
+            </div>
+            <div class="gallery-card" style="--i:2">
+                <div class="card-inner">
+                    <div class="wallpaper wall-3"></div>
+                    <h3>Fast Food</h3>
+                </div>
+            </div>
+            <div class="gallery-card" style="--i:3">
+                <div class="card-inner">
+                    <div class="wallpaper wall-4"></div>
+                    <h3>Sweet Treats</h3>
+                </div>
+            </div>
+            <div class="gallery-card" style="--i:4">
+                <div class="card-inner">
+                    <div class="wallpaper wall-5"></div>
+                    <h3>Healthy Options</h3>
+                </div>
+            </div>
+            <div class="gallery-card" style="--i:5">
+                <div class="card-inner">
+                    <div class="wallpaper wall-6"></div>
+                    <h3>Beverages</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>About FoodHub</h2>
+            <p>We bring you the finest culinary experiences from around the world. Our chefs prepare each dish with passion and precision, ensuring every bite is memorable.</p>
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>30 minutes or free</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Premium Quality</h3>
+                    <p>Fresh ingredients</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Safe Payment</h3>
+                    <p>Secure checkout</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">
+                <i class="fas fa-credit-card"></i>
+                Proceed to Payment
+            </button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content payment-modal">
+            <button class="close-modal" onclick="closePaymentModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Payment Details</h2>
+            <div class="payment-methods">
+                <button class="payment-method active" data-method="card">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Credit Card</span>
+                </button>
+                <button class="payment-method" data-method="paypal">
+                    <i class="fab fa-paypal"></i>
+                    <span>PayPal</span>
+                </button>
+                <button class="payment-method" data-method="gpay">
+                    <i class="fab fa-google-pay"></i>
+                    <span>Google Pay</span>
+                </button>
+            </div>
+            <form id="paymentForm" class="payment-form">
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <textarea placeholder="Enter your complete address" rows="3" required></textarea>
+                </div>
+                <div class="payment-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery:</span>
+                        <span>$5.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="finalTotal">$5.00</span>
+                    </div>
+                </div>
+                <button type="submit" class="pay-btn">
+                    <i class="fas fa-lock"></i>
+                    Pay Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-animation">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p class="order-id"></p>
+            <p>Your delicious food will be delivered in 30 minutes</p>
+            <button class="success-btn" onclick="closeSuccessModal()">Continue Shopping</button>
+            <button class="success-btn" onclick="closeSuccessModal(); openPaymentHistory()" style="background: transparent; border: 2px solid var(--primary-color); margin-top: 10px;">
+                <i class="fas fa-receipt"></i> View Order History
+            </button>
+        </div>
+    </div>
+
+    <!-- Payment History Modal -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content history-modal">
+            <button class="close-modal" onclick="closePaymentHistory()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="history-header-section">
+                <h2><i class="fas fa-receipt"></i> Payment History</h2>
+                <button class="clear-history-btn" onclick="clearPaymentHistory()">
+                    <i class="fas fa-trash"></i> Clear History
+                </button>
+            </div>
+            <div class="history-container" id="historyContainer">
+                <p class="empty-history">No payment history found</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="food-website.js"></script>
+</body>
+</html>
